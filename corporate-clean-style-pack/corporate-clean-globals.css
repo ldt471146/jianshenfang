@@ -1,0 +1,68 @@
+/* Corporate Clean Global Styles */
+@layer base {
+  :root {
+    --corporate-blue: 37 99 235;
+    --corporate-gray: 100 116 139;
+  }
+
+  body {
+    @apply bg-slate-50 text-gray-900 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-gray-900;
+  }
+}
+@keyframes corporate-clean-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes corporate-clean-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.corporate-clean-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.corporate-clean-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.05), transparent);
+  pointer-events: none;
+}
+
+.corporate-clean-card:hover::before {
+  opacity: 1;
+}
+
+.corporate-clean-gradient {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+}
+
+.corporate-clean-gradient-text {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.corporate-clean-frosted {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  background: rgba(30, 64, 175, 0.08);
+}
+
+.corporate-clean-accent-corner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), calc(100% - 2rem) 100%, 0 100%);
+}
+
+.corporate-clean-animate-in {
+  animation: corporate-clean-fade-in 0.5s ease-out both;
+}
